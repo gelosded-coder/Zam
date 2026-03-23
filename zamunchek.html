@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ZAM UNCHEK STORE | List Unchek & Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0b0f1c 0%, #0a0e1a 100%);
+            color: #eef2ff;
+            padding: 1.8rem 1.2rem 3rem;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: -0.3px;
+        }
+
+        .hero h1 span {
+            font-size: 1.9rem;
+        }
+
+        .badge-store {
+            background: rgba(255,180,71,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,180,71,0.5);
+            margin-top: 0.6rem;
+        }
+
+        /* card style */
+        .card {
+            background: rgba(18, 25, 45, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 1.4rem 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 215, 150, 0.2);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 180, 71, 0.4);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #FFB347;
+            padding-left: 15px;
+        }
+
+        .section-title i {
+            font-size: 1.5rem;
+        }
+
+        .grid-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .package-card {
+            background: #0f1422e6;
+            border-radius: 24px;
+            padding: 1.1rem 1rem 1.2rem;
+            transition: all 0.2s;
+            border: 1px solid #2a3348;
+            text-align: center;
+        }
+
+        .package-card:hover {
+            border-color: #FFB347;
+            transform: translateY(-4px);
+            background: #121927;
+        }
+
+        .price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #FFD966;
+            letter-spacing: -0.5px;
+        }
+
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b9c7e6;
+        }
+
+        .desc {
+            font-size: 0.9rem;
+            color: #cbd5ff;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        .btn-buy {
+            background: #25D366;
+            border: none;
+            color: #0a2a1a;
+            font-weight: 700;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-family: inherit;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-buy:hover {
+            background: #20b859;
+            transform: scale(0.97);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .service-item {
+            background: #0f1422;
+            border-radius: 20px;
+            padding: 0.9rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-left: 4px solid #FFB347;
+        }
+
+        .service-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            background: #25D366;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-sm:hover {
+            background: #20b859;
+            transform: scale(0.96);
+        }
+
+        .flex-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .payment-row {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .payment-methods span {
+            background: #1f2a44;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-wa-icon {
+            background: #1f2a44;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-wa-icon:hover {
+            background: #2a375c;
+        }
+
+        .link-ladang {
+            color: #FFB347;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #FFB347;
+        }
+
+        hr {
+            border-color: #2a3450;
+            margin: 1rem 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 2rem;
+        }
+
+        .fast-badge {
+            background: #FFB34720;
+            display: inline-block;
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #FFD966;
+        }
+        @media (max-width: 560px) {
+            body {
+                padding: 1rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .price {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    
+    <!-- header -->
+    <div class="hero">
+        <h1>🍁 LIST UNCHEK BY ZAM 🤩 🍁</h1>
+        <div class="badge-store">⚡ FAST RESP | 24/7 SERVICE ⚡</div>
+    </div>
+
+    <!-- PACKAGE UNCHEK UTAMA -->
+    <div class="card">
+        <div class="section-title">
+            💸 PAKET UNCHEK HEMAT 💸
+        </div>
+        <div class="grid-packages">
+            <!-- 10K -->
+            <div class="package-card">
+                <div class="price">10K <small>IDR</small></div>
+                <div class="desc">🎁 50 UNCHEK</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Unchek 10k (50 Unchek) 💎">🛒 BUY NOW</button>
+            </div>
+            <!-- 20K -->
+            <div class="package-card">
+                <div class="price">20K <small>IDR</small></div>
+                <div class="desc">🎁 100 UNCHEK</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Unchek 20k (100 Unchek) 💎">🛒 BUY NOW</button>
+            </div>
+            <!-- 30K -->
+            <div class="package-card">
+                <div class="price">30K <small>IDR</small></div>
+                <div class="desc">🎁 150 UNCHEK</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Unchek 30k (150 Unchek) 💎">🛒 BUY NOW</button>
+            </div>
+            <!-- 40K -->
+            <div class="package-card">
+                <div class="price">40K <small>IDR</small></div>
+                <div class="desc">🎁 200 UNCHEK</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Unchek 40k (200 Unchek) 💎">🛒 BUY NOW</button>
+            </div>
+            <!-- 50K -->
+            <div class="package-card">
+                <div class="price">50K <small>IDR</small></div>
+                <div class="desc">🎁 300 UNCHEK</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Unchek 50k (300 Unchek) 🔥">🛒 BUY NOW</button>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; background: #00000030; border-radius: 40px; padding: 8px;">
+            ✨ DAN SETERUSNYA ✨ (paket lebih besar? klik chat custom)
+        </div>
+    </div>
+
+    <!-- PAYMENT & INFO ZAM -->
+    <div class="card">
+        <div class="section-title">
+            👑 ALL PAYMENT ZAM 👑
+        </div>
+        <div class="payment-row">
+            <div class="payment-methods">
+                <span>💰 DANA</span>
+                <span>📲 QRIS</span>
+                <span>💳 SEMUA BANK</span>
+            </div>
+            <div class="fast-badge">⚡ Transaksi Cepat</div>
+        </div>
+        <div style="margin-top: 12px; font-size: 0.85rem; color: #FFD9A5;">
+            ✅ Pembayaran aman & instan. Konfirmasi setelah transfer.
+        </div>
+    </div>
+
+    <!-- LIST LAINNYA (OPEN PANEL, OPEN UNCHEK, PT UNCHEK) -->
+    <div class="card">
+        <div class="section-title">
+            🔥 LIST LAINNYA 🔥
+        </div>
+        <div class="flex-list">
+            <div class="service-item">
+                <div class="service-name">🔥 OPEN PANEL UNCHEK</div>
+                <button class="btn-sm wa-trigger" data-msg="Bang Beli Open Panel Unchek 🛠️ (request detail)">BELI / PM</button>
+            </div>
+            <div class="service-item">
+                <div class="service-name">⚡ OPEN UNCHEK</div>
+                <button class="btn-sm wa-trigger" data-msg="Bang Beli Open Unchek 🎯 mau order open">BELI / PM</button>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🏢 PT UNCHEK</div>
+                <button class="btn-sm wa-trigger" data-msg="Bang Beli PT Unchek 📦 minat paket PT">BELI / PM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYANAN EKSPRES: BUY PANEL / PANEL / UNCHEK GENERAL / PT UNCHEK -->
+    <div class="card">
+        <div class="section-title">
+            📦 LAYANAN EKSPRES 🔥
+        </div>
+        <div class="grid-packages" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="package-card" style="text-align: center;">
+                <div>📦 BUY PANEL</div>
+                <div style="font-size: 0.8rem; margin: 5px 0;">Akses Panel Unchek</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Panel (Buy Panel Full Access) 🚀" style="margin-top: 8px;">ORDER PANEL</button>
+            </div>
+            <div class="package-card" style="text-align: center;">
+                <div>⚙️ PANEL</div>
+                <div style="font-size: 0.8rem; margin: 5px 0;">Setup / Sewa Panel</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Panel (Sewa / Setup Panel Unchek) 🔧" style="margin-top: 8px;">ORDER PANEL</button>
+            </div>
+            <div class="package-card" style="text-align: center;">
+                <div>🔥 UNCHEK</div>
+                <div style="font-size: 0.8rem; margin: 5px 0;">General Unchek / Top Up</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli Unchek (General Unchek, isi sesuai kebutuhan) 🔥" style="margin-top: 8px;">ORDER UNCHEK</button>
+            </div>
+            <div class="package-card" style="text-align: center;">
+                <div>🏢 PT UNCHEK</div>
+                <div style="font-size: 0.8rem; margin: 5px 0;">Paket PT Unchek</div>
+                <button class="btn-buy wa-trigger" data-msg="Bang Beli PT Unchek (Layanan PT Resmi) 📑" style="margin-top: 8px;">ORDER PT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTOH PESAN OTOMATIS (BANG BELI UNCHEK 5K) sesuai permintaan contoh -->
+    <div class="card" style="background: linear-gradient(120deg, #1e2a3a, #0f1422); border: 1px solid #FFB34760;">
+        <div class="section-title" style="border-left-color: #FF9F4A;">
+            📩 CONTOH PESAN OTOMATIS (DEMO)
+        </div>
+        <div class="service-item" style="background: #0a0f1c; justify-content: space-between;">
+            <div class="service-name">⭐ Contoh: "Bang Beli Unchek 5k" ⭐</div>
+            <button class="btn-sm wa-trigger" data-msg="Bang Beli Unchek 5k" style="background: #25D366; font-weight: bold;">🔁 KIRIM PESAN CONTOH</button>
+        </div>
+        <div style="font-size: 0.75rem; margin-top: 10px; opacity: 0.8;">✨ Tombol diatas mengirim pesan persis seperti contoh: "Bang Beli Unchek 5k" ✨</div>
+    </div>
+
+    <!-- KONTAK DAN LINK -->
+    <div class="card">
+        <div class="section-title">
+            📞 MINAT? LANGSUNG PM!
+        </div>
+        <div class="contact-info">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span style="font-weight: 700;">📱 NO: 083874262224</span>
+                <a href="https://wa.me/6283874262224?text=Halo%20ZAM%2C%20saya%20minat%20beli%20unchek%20" target="_blank" class="btn-wa-icon">💬 CHAT LANGSUNG</a>
+            </div>
+        </div>
+        <hr>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <span>🔗 LINK LADANG : </span>
+            <a href="https://whatsapp.com/channel/0029Vb7Fvup1XquUiFcPTA1c" target="_blank" class="link-ladang">https://whatsapp.com/channel/0029Vb7Fvup1XquUiFcPTA1c</a>
+            <span class="fast-badge">⚡ FAST RESPON ⚡</span>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.8rem; background: #00000040; border-radius: 20px; padding: 10px; text-align: center;">
+            💎 Semua harga dalam Rupiah. Proses cepat & terpercaya. Untuk paket >50K atau custom bisa request via WhatsApp.
+        </div>
+    </div>
+
+    <div class="footer-note">
+        © ZAM STORE | UNCHEK & PANEL PREMIUM | 24 Jam Nonstop
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Nomor tujuan (international tanpa leading zero)
+        const PHONE_NUMBER = "6283874262224";
+        
+        // Fungsi untuk membuka WhatsApp dengan pesan tertentu
+        function sendToWhatsApp(message) {
+            if (!message || message.trim() === "") return;
+            const encodedMsg = encodeURIComponent(message.trim());
+            const waUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodedMsg}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+        
+        // Kumpulkan semua elemen dengan class wa-trigger (tombol buy)
+        const allTriggers = document.querySelectorAll('.wa-trigger');
+        
+        allTriggers.forEach(btn => {
+            // Ambil pesan dari data-msg
+            const customMessage = btn.getAttribute('data-msg');
+            if (customMessage) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sendToWhatsApp(customMessage);
+                });
+            } else {
+                // fallback: jika tidak ada data-msg (tapi kita pastikan semua punya)
+                console.warn("Tombol tidak memiliki data-msg", btn);
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sendToWhatsApp("Halo ZAM, saya ingin order produk dari list");
+                });
+            }
+        });
+        
+        // optional: tambahan untuk tombol custom "chat langsung" yang ada di footer biar konsisten (tapi sudah pakai href)
+        // hanya memastikan setiap tombol sudah tertangani.
+        // Untuk extra link manual kita tidak perlu modifikasi.
+        
+        // fitur tambahan: jika ada elemen dengan class 'btn-wa-icon' yang bukan trigger, biarkan tetap
+        // memberikan notifikasi smooth.
+        console.log("✅ Tombol WhatsApp siap digunakan | Nomor: 083874262224");
+        
+        // Menambahkan efek pada tombol ketika diklik (opsional visual)
+        const buttons = document.querySelectorAll('.btn-buy, .btn-sm');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // hanya untuk efek ripple kecil
+                if(!btn.classList.contains('wa-trigger')) return;
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple-effect');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.backgroundColor = 'rgba(255,255,255,0.4)';
+                ripple.style.width = '10px';
+                ripple.style.height = '10px';
+                ripple.style.transform = 'scale(1)';
+                ripple.style.opacity = '0';
+                ripple.style.transition = 'all 0.3s';
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 300);
+            });
+        });
+    })();
+</script>
+</body>
+</html>
